@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil & CMS Artikel - Trian Imam Prasojo</title>
+    <link rel="stylesheet" href="uasstylecss300426.css">
+    
+    <!-- LIBRARY LEAFLET UNTUK MAPS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Panel Admin & Profil Trian</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cms">Write Theory</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="contact" class="page-wrapper">
+            <!-- Isi contact tetap sama seperti sebelumnya -->
+            <section class="contact-full-wrapper">
+                <div class="contact-header">
+                    <h2>Contact our team</h2>
+                    <p class="subtitle">Fill out the form and our team will contact you within 24 hours</p>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group"><label>Your Name</label><input type="text" placeholder="E.g Ahmad Sholeh"></div>
+                    <div class="form-group"><label>Email</label><input type="email" placeholder="E.g ahmad@email.com"></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Company Name</label><input type="text" placeholder="Company..."></div>
+                        <div class="form-group"><label>Employees</label><select><option>1-10</option><option>11-50</option></select></div>
+                    </div>
+                    <div class="form-group"><label>Questions</label><textarea placeholder="Input Your Questions"></textarea></div>
+                    <button type="submit" class="btn-primary">Submit</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="cms" class="page-wrapper">
+            <!-- Form CMS tetap sama seperti sebelumnya -->
+            <section class="card">
+                <h2 id="form-title">Tulis Artikel Baru</h2>
+                <form id="article-form">
+                    <input type="hidden" id="article-id">
+                    <div class="form-group"><label>Judul Artikel</label><input type="text" id="art-title" placeholder="Masukkan judul menarik..."></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Penulis</label><input type="text" id="art-author" placeholder="Nama penulis..."></div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="art-category">
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Teknologi">Teknologi</option>
+                                <option value="Pendidikan">Pendidikan</option>
+                                <option value="Gaya Hidup">Gaya Hidup</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Upload Media (Gambar Pendukung)</label><input type="file" id="art-image" accept="image/*"></div>
+                    <div class="form-group"><label>Konten / Isi Artikel</label><textarea id="art-content" placeholder="Tulis isi artikel lengkap di sini..."></textarea></div>
+                    <button type="submit" id="btn-save" class="btn-primary">Publikasikan Artikel</button>
+                    <button type="button" id="btn-reset" class="btn-cancel">Batal</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="home" class="page-wrapper">
+            <div id="content">
+                <article class="profile-card">
+                    <h1>Trian Imam Prasojo</h1>
+                    <p>21 Tahun | Banyumas | Mahasiswa S1 Informatika Semester 4</p>
+                    <img src="C:\Users\ASUS\Downloads\Web_Programming_UAS\identitas_trian.jpg" alt="Foto Profil" class="profile-img">
+                </article>
+
+                <article>
+                    <h2>Tentang Saya</h2>
+                    <p>Saya adalah <strong>freelancer artist</strong> yang bekerja <em>menerima pesanan orang lain atau menerima kontrak</em>.</p>
+                </article>
+                "C:\Users\ASUS\Downloads\Web Programming UAS\identitas_trian.jpg"
+                <!-- FITUR BARU: MAP LOCATION -->
+                <article style="margin-top: 20px;">
+                    <h2>Lokasi Saya (Banyumas)</h2>
+                    <div id="map" style="height: 300px; border-radius: 8px; border: 2px solid #ddd; z-index: 1;"></div>
+                </article>
+
+                <article id="theory-output" style="margin-top: 30px; border-top: 2px solid #5baae1; padding-top: 20px;">
+                    <h2>Daftar Teori & Artikel Saya</h2>
+                    <table class="fav-table">
+                        <thead>
+                            <tr><th>Media</th><th>Judul</th><th>Kategori</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody id="article-list"></tbody>
+                    </table>
+                </article>
+            </div>
+
+            <aside>
+                <div class="sticky-box">
+                    <h2>Hobi Saya</h2>
+                    <ul><li>Menggambar</li><li>Bermain Badminton</li><li>Bersepeda</li></ul>
+                    <hr style="margin: 15px 0;">
+                    <h2>Top Goals</h2>
+                    <ol><li>Menjadi pribadi yang lebih baik</li><li>Improve skill</li><li>Tidur 8 jam sehari</li></ol>
+                </div>
+                
+                <!-- FITUR BARU: PUSH NOTIFICATION -->
+                <div class="sticky-box" style="margin-top: 20px; background: #eef7ff;">
+                    <h2>Web Notification</h2>
+                    <p style="font-size: 13px; margin-bottom: 10px;">Aktifkan notifikasi untuk mendapat update saat ada artikel baru.</p>
+                    <button id="btn-notify" class="btn-primary" style="background:#28a745;">🔔 Aktifkan Notifikasi</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer><p>© 2026 Trian Imam Prasojo - Informatika S1</p></footer>
+    <script src="uasscript.js"></script>
+</body>
+</html>

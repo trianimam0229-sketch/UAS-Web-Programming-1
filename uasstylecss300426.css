@@ -1,0 +1,65 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f8f9fa; line-height: 1.6; }
+
+header { background: #333; color: white; padding: 20px; text-align: center; }
+nav ul { list-style: none; display: flex; gap: 20px; justify-content: center; padding-top: 10px; }
+nav a { color: white; text-decoration: none; font-weight: bold; transition: color 0.3s ease; }
+nav a:hover { color: #5baae1; }
+
+/* SISTEM TABBING SPA */
+.page-wrapper { display: none !important; }
+#home { display: flex !important; } 
+:target ~ #home { display: none !important; }
+#home:target, #contact:target, #cms:target { 
+    display: flex !important; 
+    animation: fadeInScale 0.4s ease-out forwards; /* <--- IMPLEMENTASI ANIMASI SPA */
+}
+#contact:target, #cms:target { display: block !important; }
+
+main { max-width: 1100px; margin: 30px auto; padding: 0 20px; min-height: 80vh; }
+#home { gap: 30px; }
+#content { flex: 2; background: white; padding: 25px; border-radius: 12px; border: 1px solid #ddd; }
+aside { flex: 1; background: white; padding: 25px; border-radius: 12px; border: 1px solid #ddd; }
+
+/* IMPLEMENTASI TRANSISI (HOVER CARDS) */
+article, aside .sticky-box { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+#content article:hover { transform: translateY(-4px); box-shadow: 0 8px 15px rgba(0,0,0,0.05); }
+
+/* IMPLEMENTASI ANIMASI (KEYFRAMES FOTO PROFIL FLOATING) */
+.profile-img { 
+    width: 250px; border: 2px solid #333; margin: 15px 0; border-radius: 5px;
+    animation: floating 3s ease-in-out infinite; 
+}
+
+.fav-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+.fav-table th, .fav-table td { border: 1px solid #eee; padding: 12px; text-align: left; vertical-align: middle;}
+.fav-table th { background: #f1f1f1; font-weight: bold; }
+.fav-table tr { transition: background-color 0.2s ease; }
+.fav-table tbody tr:hover { background-color: #f9fbfd; }
+
+.card, .contact-full-wrapper { background: white; padding: 30px; border-radius: 12px; border: 1px solid #ddd; }
+.form-group { margin-bottom: 15px; }
+label { display: block; font-weight: bold; margin-bottom: 5px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; transition: border 0.3s ease; }
+input:focus, textarea:focus { border-color: #5baae1; outline: none; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.btn-primary { background: #5baae1; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; transition: background 0.3s ease, transform 0.1s; }
+.btn-primary:hover { background: #4592c9; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-cancel { background: #6c757d; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; cursor: pointer; margin-top: 10px; transition: opacity 0.3s; }
+.btn-cancel:hover { opacity: 0.85; }
+
+footer { text-align: center; padding: 40px; color: #777; border-top: 1px solid #ddd; margin-top: 50px; }
+
+/* DAFTAR KEYFRAMES ANIMASI */
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.99); }
+    to { opacity: 1; transform: scale(1); }
+}
